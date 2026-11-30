@@ -1174,14 +1174,22 @@
     <div id="averageModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Évolution de la Moyenne des Moyennes & Reprises Vides</h2>
+                <h2>Moyennes & Reprises Vides</h2>
                 <button class="modal-close" onclick="closeAverageModal()">
                     <span aria-hidden="true">✕</span>
                 </button>
             </div>
             <div style="margin-top: 20px;">
                 <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1em;">
-                    <span aria-hidden="true">📈</span> Points moyens par reprise
+                    <span aria-hidden="true">📊</span> Moyenne de chaque partie (points par reprise)
+                </h3>
+                <div class="chart-container">
+                    <canvas id="averagePerMatchChart"></canvas>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1em;">
+                    <span aria-hidden="true">📈</span> Moyennes cumulées (points par reprise)
                 </h3>
                 <div class="chart-container">
                     <canvas id="averageChart"></canvas>
@@ -3568,6 +3576,7 @@
 
         // Ouvrir la modale d'évolution des moyennes
         function openAverageModal() {
+            generateAveragePerMatchChart();
             generateAverageChart();
             generateEmptyRepriseChart();
             document.getElementById('averageModal').classList.add('show');
@@ -3582,6 +3591,10 @@
         // Fermer la modale d'évolution des moyennes
         function closeAverageModal() {
             document.getElementById('averageModal').classList.remove('show');
+            if (window.averagePerMatchChartInstance) {
+                window.averagePerMatchChartInstance.destroy();
+                window.averagePerMatchChartInstance = null;
+            }
             if (window.averageChartInstance) {
                 window.averageChartInstance.destroy();
                 window.averageChartInstance = null;
@@ -3838,6 +3851,100 @@
         }
 
         // Générer le graphique d'évolution des moyennes
+        // Moyenne de chaque joueur pour chaque partie (points par reprise), dans l'ordre chronologique
+        function generateAveragePerMatchChart() {
+            if (window.averagePerMatchChartInstance) {
+                window.averagePerMatchChartInstance.destroy();
+            }
+            const ordered = [...matches].sort((a, b) => a.num - b.num);
+            const labels = [], playerOneData = [], playerTwoData = [];
+            ordered.forEach(match => {
+                labels.push('P' + match.num);
+                const reprisesCount = match.reprisesCount || (Array.isArray(match.reprises) ? match.reprises.length : match.reprises);
+                if (reprisesCount > 0) {
+                    playerOneData.push(+(match.s1 / reprisesCount).toFixed(2));
+                    playerTwoData.push(+(match.s2 / reprisesCount).toFixed(2));
+                } else {
+                    playerOneData.push(null);
+                    playerTwoData.push(null);
+                }
+            });
+            // Moyenne des moyennes actuelle (même calcul que la carte des statistiques)
+            const total = ordered.length;
+            const avgOf = arr => total ? arr.reduce((sum, v) => sum + (v || 0), 0) / total : 0;
+            const meanOne = avgOf(playerOneData), meanTwo = avgOf(playerTwoData);
+            const meanLine = (name, value, color) => ({
+                label: name + ' : moyenne des moyennes ' + value.toFixed(2),
+                data: labels.map(() => value),
+                borderColor: color,
+                borderWidth: 2,
+                borderDash: [8, 5],
+                pointRadius: 0,
+                pointHoverRadius: 0,
+                fill: false,
+                isMean: true
+            });
+            const style = (label, data, color, fillColor) => ({
+                label: label,
+                data: data,
+                borderColor: color,
+                backgroundColor: fillColor,
+                borderWidth: 2,
+                fill: false,
+                tension: 0.15,
+                spanGaps: true,
+                pointBackgroundColor: color,
+                pointBorderColor: '#fff',
+                pointBorderWidth: 1,
+                pointRadius: 3,
+                pointHoverRadius: 6
+            });
+            const ctx = document.getElementById('averagePerMatchChart').getContext('2d');
+            window.averagePerMatchChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        style(player1Name, playerOneData, '#6b8ec9', 'rgba(107, 142, 201, 0.1)'),
+                        style(player2Name, playerTwoData, '#d4a574', 'rgba(212, 165, 116, 0.1)'),
+                        meanLine(player1Name, meanOne, '#6b8ec9'),
+                        meanLine(player2Name, meanTwo, '#d4a574')
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: { font: { size: 12, weight: 600, family: "'Inter', sans-serif" }, padding: 20, usePointStyle: true, pointStyle: 'circle' }
+                        },
+                        tooltip: {
+                            filter: item => !item.dataset.isMean,
+                            callbacks: {
+                                title: items => 'Partie ' + items[0].label.replace('P', '#'),
+                                label: item => item.dataset.label + ' : ' + item.formattedValue + ' pt/reprise'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Points par reprise' },
+                            grid: { color: 'rgba(0, 0, 0, 0.05)', drawBorder: false },
+                            ticks: { font: { size: 11, family: "'Inter', sans-serif" }, color: '#666' }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { font: { size: 9, family: "'Inter', sans-serif" }, color: '#666', maxRotation: 45, minRotation: 0 }
+                        }
+                    }
+                }
+            });
+        }
+
         function generateAverageChart() {
             // Détruire le graphique précédent s'il existe
             if (window.averageChartInstance) {
