@@ -495,17 +495,21 @@ function matchRef(m) {
 function openingSection(matches, p1, p2) {
     const names = [p1, p2];
     const mk = () => ({ n: 0, ok: 0, sum: 0, max: 0, dist: [0, 0, 0, 0], wins: 0 });
-    const add = (a, p, won) => {
+    const newBucket = () => ({ st: [mk(), mk()], maxList: [[], []] });
+    // o = joueur qui ouvre ; p = points de sa série d'entame (1re reprise)
+    const addTo = (b, o, p, m) => {
+        const a = b.st[o], prevMax = a.max;
         a.n++; a.sum += p;
         if (p > 0) a.ok++;
         if (p > a.max) a.max = p;
         a.dist[Math.min(p, 3)]++;
-        if (won) a.wins++;
+        if (m.winner === names[o]) a.wins++;
+        if (p > 0) {
+            if (p > prevMax) b.maxList[o] = [m];
+            else if (p === prevMax) b.maxList[o].push(m);   // égalité : la plus récente reste en tête
+        }
     };
-    // st[o] : parties où le joueur o ouvre, avec ses points dans la série de départ (sa 1re reprise)
-    const st = [mk(), mk()];
-    const byType = {};
-    const maxList = [[], []];   // parties où l'ouvreur atteint sa série d'entame maximale (la plus récente en premier)
+    const all = newBucket(), byType = {};
     let used = 0;
 
     matches.forEach(m => {
@@ -517,27 +521,47 @@ function openingSection(matches, p1, p2) {
         const o = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
         if (o < 0) return;   // premier joueur non enregistré : partie non comptée
         used++;
-        const prevMax = st[o].max;
-        add(st[o], pts[o], m.winner === names[o]);
-        if (pts[o] > 0) {
-            if (pts[o] > prevMax) maxList[o] = [m];
-            else if (pts[o] === prevMax) maxList[o].push(m);
-        }
+        addTo(all, o, pts[o], m);
         const t = m.billard || 'Inconnu';
-        if (!byType[t]) byType[t] = [mk(), mk()];
-        add(byType[t][o], pts[o], false);
+        if (!byType[t]) byType[t] = newBucket();
+        addTo(byType[t], o, pts[o], m);
     });
 
     const cw = 50, W = 30;
     const pct = (a, b) => b ? fmt(a / b * 100, 0) + '%' : '–';
     const ratio = (a, b) => b ? `${a}/${b} (${pct(a, b)})` : '–';
     const line = (label, x, y) => `${pad(label, cw)}${pad(x, W)}${pad(y, W)}\n`;
-    const both = f => [f(st[0]), f(st[1])];
+
+    // Un bloc = taux de réussite du point de départ, puis analyse de la série d'entame
+    const block = (title, b) => {
+        const st = b.st, both = f => [f(st[0]), f(st[1])];
+        let r = `${title}\n${SEP2}\n`;
+        r += line('', names[0], names[1]);
+        r += line('Parties où il ouvre', ...both(a => String(a.n)));
+        r += line('Point de départ réussi', ...both(a => ratio(a.ok, a.n)));
+        r += line('Victoires quand il ouvre', ...both(a => ratio(a.wins, a.n)));
+        r += '\n';
+        r += line('Moyenne de la série d’entame (toutes parties)', ...both(a => a.n ? fmt(a.sum / a.n, 2) : '–'));
+        r += line('Moyenne de la série d’entame (si point réussi)', ...both(a => a.ok ? fmt(a.sum / a.ok, 2) : '–'));
+        r += line('Série d’entame maximale', ...both(a => a.n ? String(a.max) : '–'));
+        r += line('   Partie concernée', ...[0, 1].map(o => b.maxList[o].length ? matchRef(b.maxList[o][0]) + (b.maxList[o].length > 1 ? ' +' + (b.maxList[o].length - 1) : '') : '–'));
+        ['0 point', '1 point', '2 points', '3 points et plus'].forEach((lab, j) => {
+            r += line('   ' + lab, ...both(a => a.n ? `${a.dist[j]} (${pct(a.dist[j], a.n)})` : '–'));
+        });
+        r += '\n';
+        [0, 1].forEach(o => {
+            if (b.maxList[o].length > 1) r += `  ${names[o]} a atteint ${st[o].max} points dans ${b.maxList[o].length} parties : n°${b.maxList[o].map(x => x.num).join(', n°')}.\n`;
+        });
+        if (b.maxList[0].length > 1 || b.maxList[1].length > 1) r += '\n';
+        if (Math.min(st[0].n, st[1].n) < 30) r += `  ⚠ Moins de 30 parties à l'ouverture pour un joueur : à prendre avec prudence.\n\n`;
+        return r;
+    };
 
     let r = '';
     r += 'OUVERTURE — POINT DE DÉPART\n';
     r += SEP + '\n\n';
     r += `  Le joueur qui ouvre entame la partie : sa 1re reprise est la « série d’entame » (ou série de départ).\n`;
+    r += `  Point de départ réussi = au moins 1 point dans la série d’entame.\n`;
     r += `  ${used} parties analysées sur ${matches.length}.\n`;
     if (used < matches.length) r += `  Les parties sans premier joueur enregistré ne sont pas comptées.\n`;
     r += '\n';
@@ -546,38 +570,11 @@ function openingSection(matches, p1, p2) {
         return r;
     }
 
-
-    // 1. Taux de réussite du point de départ
-    r += 'TAUX DE RÉUSSITE DU POINT DE DÉPART\n';
-    r += SEP2 + '\n';
-    r += `  Point de départ réussi = au moins 1 point dans la série d’entame.\n\n`;
-    r += line('', names[0], names[1]);
-    r += line('Parties où il ouvre', ...both(a => String(a.n)));
-    r += line('Point de départ réussi', ...both(a => ratio(a.ok, a.n)));
-    Object.keys(byType).sort().forEach(t => {
-        const bt = byType[t];
-        r += line('   ' + t, ratio(bt[0].ok, bt[0].n), ratio(bt[1].ok, bt[1].n));
-    });
-    r += line('Victoires quand il ouvre', ...both(a => ratio(a.wins, a.n)));
-    r += '\n';
-
-    // 2. Analyse des séries de départ
-    r += 'SÉRIE D’ENTAME — POINTS MARQUÉS À L’OUVERTURE\n';
-    r += SEP2 + '\n';
-    r += line('', names[0], names[1]);
-    r += line('Moyenne de la série d’entame (toutes parties)', ...both(a => a.n ? fmt(a.sum / a.n, 2) : '–'));
-    r += line('Moyenne de la série d’entame (si point réussi)', ...both(a => a.ok ? fmt(a.sum / a.ok, 2) : '–'));
-    r += line('Série d’entame maximale', ...both(a => a.n ? String(a.max) : '–'));
-    r += line('   Partie concernée', ...[0, 1].map(o => maxList[o].length ? matchRef(maxList[o][0]) + (maxList[o].length > 1 ? ' +' + (maxList[o].length - 1) : '') : '–'));
-    ['0 point', '1 point', '2 points', '3 points et plus'].forEach((lab, j) => {
-        r += line('   ' + lab, ...both(a => a.n ? `${a.dist[j]} (${pct(a.dist[j], a.n)})` : '–'));
-    });
-    r += '\n';
-    [0, 1].forEach(o => {
-        if (maxList[o].length > 1) r += `  ${names[o]} a atteint ${st[o].max} points dans ${maxList[o].length} parties : n°${maxList[o].map(x => x.num).join(', n°')}.\n`;
-    });
-    if (maxList[0].length > 1 || maxList[1].length > 1) r += '\n';
-    if (Math.min(st[0].n, st[1].n) < 30) r += `  ⚠ Moins de 30 parties à l'ouverture pour un joueur : à prendre avec prudence.\n\n`;
+    // Tous billards (sauf s'il n'y en a qu'un seul), puis un bloc par billard
+    const types = Object.keys(byType).sort();
+    const count = b => b.st[0].n + b.st[1].n;
+    if (types.length > 1) r += block(`TOUS BILLARDS — ${used} parties`, all);
+    types.forEach(t => { r += block(`${t.toUpperCase()} — ${count(byType[t])} parties`, byType[t]); });
     return r;
 }
 
