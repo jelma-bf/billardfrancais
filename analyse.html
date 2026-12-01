@@ -493,7 +493,8 @@ function matchRef(m) {
 
 // ─── GÉNÉRATION DU RAPPORT ───────────────────────────────────────────────────
 
-// ── Ouverture : utilise uniquement le premier joueur enregistré dans chaque partie ──
+// ── Ouverture : joueur enregistré dans la partie, sinon déduit de la règle ──
+// Règle : Jean Luc ouvre à chaque changement de billard, puis l'ouverture alterne entre les parties.
 function openingSection(matches, p1, p2) {
     const names = [p1, p2];
     const mk = () => ({ n: 0, ok: 0, sum: 0, max: 0, dist: [0, 0, 0, 0], wins: 0 });
@@ -514,14 +515,31 @@ function openingSection(matches, p1, p2) {
     const all = newBucket(), byType = {};
     let used = 0;
 
+    // Qui ouvre chaque partie ? Parcours chronologique (la liste reçue est du plus récent au plus ancien)
+    const jl = toKey(p1) === 'jeanLuc' ? 0 : (toKey(p2) === 'jeanLuc' ? 1 : -1);
+    const openerOf = new Map();
+    let recorded = 0, inferred = 0, checked = 0, agree = 0, last = -1, prevB = null;
+    matches.slice().sort((a, b) => a.num - b.num).forEach(m => {
+        const rec = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
+        const pred = jl < 0 ? -1 : ((last < 0 || m.billard !== prevB) ? jl : 1 - last);
+        let o = rec;
+        if (rec >= 0 && pred >= 0) { checked++; if (pred === rec) agree++; }
+        if (rec < 0 && pred >= 0) o = pred;
+        if (o >= 0) openerOf.set(m, { o, known: rec >= 0 });
+        last = o; prevB = m.billard;
+    });
+    let noDetail = 0;
+
     matches.forEach(m => {
-        if (!Array.isArray(m.reprises) || !m.reprises.length) return;
+        if (!Array.isArray(m.reprises) || !m.reprises.length) { noDetail++; return; }
         const r = m.reprises[0];
         const [k1, k2] = pKeys(r, p1, p2);
-        if (!k1 || !k2) return;
+        if (!k1 || !k2) { noDetail++; return; }
         const pts = [Number(r[k1]) || 0, Number(r[k2]) || 0];
-        const o = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
-        if (o < 0) return;   // premier joueur non enregistré : partie non comptée
+        const op = openerOf.get(m);
+        if (!op) return;   // ni enregistré ni déductible (Jean Luc ne joue pas dans ce fichier)
+        const o = op.o;
+        if (op.known) recorded++; else inferred++;
         used++;
         addTo(all, o, pts[o], m);
         const t = m.billard || 'Inconnu';
@@ -565,10 +583,12 @@ function openingSection(matches, p1, p2) {
     r += `  Le joueur qui ouvre entame la partie : sa 1re reprise est la « série d’entame » (ou série de départ).\n`;
     r += `  Point de départ réussi = au moins 1 point dans la série d’entame.\n`;
     r += `  ${used} parties analysées sur ${matches.length}.\n`;
-    if (used < matches.length) r += `  Les parties sans premier joueur enregistré ne sont pas comptées.\n`;
+    if (inferred) r += `  Premier joueur : ${recorded} enregistré(s), ${inferred} déduit(s) de la règle (Jean Luc ouvre à chaque changement de billard, puis alternance).\n`;
+    if (checked) r += `  Contrôle de la règle : ${agree}/${checked} partie(s) à ouverture enregistrée concordent.\n`;
+    if (noDetail) r += `  ${noDetail} partie(s) sans détail des reprises ne sont pas comptées.\n`;
     r += '\n';
     if (used === 0) {
-        r += `  Aucune partie n'indique encore qui ouvre : importez un fichier dont les parties contiennent le premier joueur.\n\n`;
+        r += `  Aucune partie exploitable : ni premier joueur enregistré, ni règle applicable (Jean Luc doit être l'un des deux joueurs).\n\n`;
         return r;
     }
 
