@@ -86,27 +86,6 @@
             background-clip: text;
         }
 
-        .tagline {
-            font-size: 0.95em;
-            color: #666;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: 500;
-        }
-
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .card {
             background: white;
             border-radius: 12px;
@@ -164,13 +143,6 @@
             border-color: var(--secondary);
             box-shadow: 0 0 0 3px rgba(74, 90, 106, 0.1);
         }
-
-        .input-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
 
         /* iPad / écrans bas en paysage : scores à gauche, clavier + boutons à droite, sans défilement */
         @media (min-width: 900px) and (orientation: landscape) {
@@ -230,41 +202,6 @@
             margin-bottom: 10px;
         }
 
-        .score-numbers {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 15px;
-        }
-
-        .score-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 8px;
-        }
-
-        .score-item .label {
-            font-size: 0.8em;
-            opacity: 0.8;
-            margin-bottom: 8px;
-        }
-
-        .score-item .value {
-            font-size: 2.5em;
-            font-weight: 600;
-        }
-
-        .buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .buttons.full {
-            grid-template-columns: 1fr;
-        }
-
         button {
             padding: 14px 20px;
             border: none;
@@ -298,16 +235,6 @@
             transform: translateY(-2px);
         }
 
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .btn-danger:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
-        }
-
         .btn-sm {
             padding: 8px 12px;
             font-size: 0.85em;
@@ -331,12 +258,6 @@
         .keyboard-btn:active {
             transform: translateY(0);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
         }
 
         .tab-buttons {
@@ -366,24 +287,6 @@
             border-bottom-color: var(--secondary);
         }
 
-        .history-section {
-            margin-top: 40px;
-        }
-
-        .match-item {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 15px;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            gap: 20px;
-            align-items: center;
-            transition: all 0.3s ease;
-            animation: fadeIn 0.4s ease;
-        }
-
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -392,108 +295,6 @@
             to {
                 opacity: 1;
                 transform: translateY(0);
-            }
-        }
-
-        .match-item:hover {
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-            transform: translateX(4px);
-        }
-
-        .match-number {
-            background: linear-gradient(135deg, var(--secondary) 0%, #4a5a6a 100%);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.2em;
-        }
-
-        .match-info h3 {
-            margin-bottom: 8px;
-            font-size: 1.1em;
-            color: var(--primary);
-        }
-
-        .match-details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 12px;
-            font-size: 0.85em;
-            color: #666;
-        }
-
-        .detail-item {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .detail-item i {
-            color: var(--secondary);
-            width: 16px;
-            text-align: center;
-        }
-
-        .match-score {
-            text-align: center;
-            background: var(--light);
-            padding: 15px;
-            border-radius: 8px;
-            min-width: 100px;
-        }
-
-        .match-score .players {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 8px;
-            font-weight: 600;
-            gap: 10px;
-        }
-
-        .match-score .score {
-            font-size: 1.5em;
-            font-weight: 700;
-            color: var(--secondary);
-        }
-
-        .winner-badge {
-            background: linear-gradient(135deg, var(--success) 0%, #27ae60 100%);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.75em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #999;
-        }
-
-        .empty-state i {
-            font-size: 3em;
-            margin-bottom: 15px;
-            opacity: 0.3;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        @media (max-width: 768px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
             }
         }
 
@@ -974,12 +775,12 @@
 
                 <div style="display: none;">
                     <div id="buttonSlot1">
-                        <button id="btnPlayer1" class="btn-primary" class="btn-player1" onclick="validatePointsPlayerOne()" disabled style="width: 100%; opacity: 0.5; cursor: not-allowed; padding: 20px; font-size: 1.2em; font-weight: 700; background: linear-gradient(135deg, var(--player1-blue) 0%, #5a7db8 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(107, 142, 201, 0.3); transition: all 0.3s ease;">
+                        <button id="btnPlayer1" class="btn-primary btn-player1" onclick="validatePointsPlayerOne()" disabled style="width: 100%; opacity: 0.5; cursor: not-allowed; padding: 20px; font-size: 1.2em; font-weight: 700; background: linear-gradient(135deg, var(--player1-blue) 0%, #5a7db8 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(107, 142, 201, 0.3); transition: all 0.3s ease;">
                             <span aria-hidden="true">✓</span> <span id="btn1Label">Joueur 1</span>
                         </button>
                     </div>
                     <div id="buttonSlot2">
-                        <button id="btnPlayer2" class="btn-primary" class="btn-player2" onclick="validatePointsPlayerTwo()" disabled style="width: 100%; opacity: 0.5; cursor: not-allowed; padding: 20px; font-size: 1.2em; font-weight: 700; background: linear-gradient(135deg, var(--player2-gold) 0%, #c9985f 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3); transition: all 0.3s ease;">
+                        <button id="btnPlayer2" class="btn-primary btn-player2" onclick="validatePointsPlayerTwo()" disabled style="width: 100%; opacity: 0.5; cursor: not-allowed; padding: 20px; font-size: 1.2em; font-weight: 700; background: linear-gradient(135deg, var(--player2-gold) 0%, #c9985f 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3); transition: all 0.3s ease;">
                             <span aria-hidden="true">✓</span> <span id="btn2Label">Joueur 2</span>
                         </button>
                     </div>
@@ -1723,14 +1524,6 @@
             };
         }
 
-        // Ouvrir le splash screen
-        function openSplashScreen() {
-            document.getElementById('splashBillard').value = '';
-            document.getElementById('splashObjective').value = '';
-            document.getElementById('splashFirstPlayer').value = '';
-            document.getElementById('splashScreen').style.display = 'flex';
-        }
-
         // Fermer le splash et accéder aux stats
         function closeAndAccessStats() {
             document.getElementById('splashScreen').style.display = 'none';
@@ -1755,7 +1548,6 @@
             const objective = document.getElementById('splashObjective').value;
             const firstPlayer = document.getElementById('splashFirstPlayer').value;
             
-            console.log('Billard sélectionné:', billard);
             
             if (!billard || !objective || !firstPlayer) {
                 alert('Veuillez sélectionner le type de billard, un objectif et qui commence');
@@ -1956,7 +1748,6 @@
             try {
                 localStorage.setItem('billard_matches', JSON.stringify(matches));
                 updateChangePlayersButtonVisibility();
-                console.log('Données sauvegardées en local');
             } catch (e) {
                 console.error('Erreur lors de la sauvegarde:', e);
             }
@@ -2148,46 +1939,8 @@
             }
         }
 
-        // Vérifier si quelqu'un a gagné (avec gestion égalité/tiebreaker)
-        function checkWinnerOld() {
-            const obj = parseInt(currentMatch.objective);
-            
-            // Si quelqu'un vient d'atteindre l'objectif
-            if (objectiveReachedBy === null && (currentMatch.s1 >= obj || currentMatch.s2 >= obj)) {
-                if (currentMatch.s1 >= obj) {
-                    objectiveReachedBy = player1Name;
-                } else {
-                    objectiveReachedBy = player2Name;
-                }
-                
-                console.log(`${objectiveReachedBy} a atteint l'objectif. Premier joueur de la partie: ${currentMatch.firstPlayer}`);
-                
-                // Si c'est le premier joueur de la partie qui atteint l'objectif
-                if (objectiveReachedBy === currentMatch.firstPlayer) {
-                    console.log('>>> C\'EST LE 1er JOUEUR - ATTENDRE LE 2ème');
-                    // Attendre que le 2ème joue
-                    return;
-                } else {
-                    // C'est le 2ème joueur qui atteint - afficher immédiatement
-                    console.log('>>> C\'EST LE 2ème JOUEUR - AFFICHER IMMÉDIATEMENT');
-                    const winner = currentMatch.s1 > currentMatch.s2 ? player1Name : player2Name;
-                    showWinnerSplash(winner, currentMatch.s1, currentMatch.s2);
-                    return;
-                }
-            }
-
-            // Si l'objectif a été atteint par le 1er joueur et le 2ème vient de jouer
-            if (objectiveReachedBy !== null && objectiveReachedBy === currentMatch.firstPlayer) {
-                // Le 2ème joueur vient de jouer (c'est lui qui appelle checkWinner)
-                console.log('>>> LE 2ème JOUEUR VIENT DE JOUER - AFFICHER VAINQUEUR');
-                const winner = currentMatch.s1 > currentMatch.s2 ? player1Name : player2Name;
-                showWinnerSplash(winner, currentMatch.s1, currentMatch.s2);
-            }
-        }
-
         // Afficher le splash de victoire et enregistrer automatiquement
         function showWinnerSplash(winner, score1, score2) {
-            console.log(`Affichage modale victoire: ${winner}, score: ${score1}-${score2}`);
             document.getElementById('winnerName').textContent = winner;
             document.getElementById('winnerScore').textContent = `${score1} - ${score2}`;
             document.getElementById('winnerModal').classList.add('show');
@@ -2243,8 +1996,6 @@
                 reprises: currentMatch.reprisesData.map(r => ({ num: r.num, playerOne: r.s1, playerTwo: r.s2 }))
             };
             
-            console.log('newMatch créé:', newMatch);
-            console.log('currentMatch.billard:', currentMatch.billard);
 
             // Ajouter à la fin du tableau
             matches.push(newMatch);
@@ -2261,69 +2012,10 @@
             showMessage(`Partie #${newMatch.num} enregistrée ! ${newMatch.reprises} reprises, durée: ${durationMsg}`, 'success');
         }
 
-        // Remplir la liste des parties dans le select et afficher les boutons
-        function populatePointsMatchSelect() {
-            const select = document.getElementById('pointsMatchSelect');
-            if (!select) return; // Protection si l'élément n'existe pas
-            
-            const listContainer = document.getElementById('pointsMatchList');
-            if (!listContainer) return;
-            
-            // Remplir le select
-            select.innerHTML = '<option value="">-- Choisir une partie --</option>';
-            
-            // Remplir la liste visuelle
-            listContainer.innerHTML = '';
-            
-            matches.forEach(match => {
-                // Option pour le select
-                const option = document.createElement('option');
-                option.value = match.num;
-                option.textContent = `#${match.num} - ${match.date} (${match.s1}-${match.s2})`;
-                select.appendChild(option);
-                
-                // Bouton visuel pour la grille
-                const btn = document.createElement('button');
-                btn.style.cssText = `
-                    padding: 12px 8px;
-                    border-radius: 10px;
-                    border: 2px solid var(--border);
-                    background: white;
-                    cursor: pointer;
-                    font-weight: 700;
-                    font-size: 1em;
-                    color: var(--primary);
-                    transition: all 0.3s ease;
-                    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-                    text-align: center;
-                    line-height: 1.4;
-                `;
-                btn.innerHTML = `<div style="font-size: 1.3em;">#${match.num}</div><div style="font-size: 0.75em; color: #999; margin-top: 4px;">${match.date}</div><div style="font-size: 0.8em; color: var(--primary); margin-top: 4px; font-weight: 600;">${match.s1}-${match.s2}</div>`;
-                btn.onclick = () => {
-                    select.value = match.num;
-                    displayPointsDetail();
-                };
-                btn.onmouseover = () => {
-                    btn.style.background = 'linear-gradient(135deg, var(--player1-blue) 0%, var(--player2-gold) 100%)';
-                    btn.style.color = 'white';
-                    btn.style.transform = 'translateY(-3px)';
-                    btn.style.boxShadow = '0 6px 15px rgba(0,0,0,0.15)';
-                };
-                btn.onmouseout = () => {
-                    btn.style.background = 'white';
-                    btn.style.color = 'var(--primary)';
-                    btn.style.transform = 'translateY(0)';
-                    btn.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
-                };
-                listContainer.appendChild(btn);
-            });
-        }
-
         // Supprimer une partie
         let matchToDelete = null;
 
         function deleteMatch(matchNum) {
-            console.log('Tentative de suppression de la partie:', matchNum);
             matchToDelete = matchNum;
             document.getElementById('deleteMatchNumber').textContent = `#${matchNum}`;
             document.getElementById('deleteConfirmModal').classList.add('show');
@@ -2347,15 +2039,12 @@
             if (!matchToDelete) return;
             
             const matchNum = matchToDelete;
-            console.log('Avant suppression:', matches.length, 'parties');
             
             // Trouver et supprimer la partie
             const index = matches.findIndex(m => m.num === matchNum);
-            console.log('Index trouvé:', index);
             
             if (index > -1) {
                 matches.splice(index, 1);
-                console.log('Après suppression:', matches.length, 'parties');
                 
                 // S'assurer que les parties sont toujours en ordre croissant (ancien au récent)
                 matches.sort((a, b) => a.num - b.num);
@@ -2366,22 +2055,10 @@
                 saveToLocalStorage();
                 updateStats();
                 displayMatches(); // Rafraîchir la liste de l'historique
-                populatePointsMatchSelect(); // Rafraîchir la liste de l'onglet 3
-                
-                // Réinitialiser l'affichage de l'onglet 3
-                const pointsSelect = document.getElementById('pointsMatchSelect');
-                if (pointsSelect) {
-                    pointsSelect.value = '';
-                }
-                const pointsContainer = document.getElementById('pointsDetailContainer');
-                if (pointsContainer) {
-                    pointsContainer.innerHTML = '<p style="color: #999; text-align: center;">Sélectionnez une partie pour voir le détail des points</p>';
-                }
                 
                 closeDeleteConfirmModal();
                 showMessage('Partie supprimée et renumérotée avec succès !', 'success');
             } else {
-                console.log('Partie non trouvée');
                 showMessage('Partie non trouvée', 'error');
             }
         }
@@ -2393,107 +2070,6 @@
             matches.forEach((match, index) => {
                 match.num = index + 1;
             });
-            console.log('Parties renumérotées. Total:', matches.length);
-        }
-
-        // Afficher le détail des points d'une partie
-        function displayPointsDetail() {
-            const select = document.getElementById('pointsMatchSelect');
-            if (!select) return; // Protection
-            
-            const matchNum = parseInt(select.value);
-            if (!matchNum) {
-                document.getElementById('pointsDetailContainer').innerHTML = '<p style="color: #999; text-align: center;">Sélectionnez une partie pour voir le détail des points</p>';
-                return;
-            }
-
-            const match = matches.find(m => m.num === matchNum);
-            if (!match) return;
-
-            // Déterminer le nombre de reprises
-            const reprisesCount = match.reprisesCount || (Array.isArray(match.reprises) ? match.reprises.length : match.reprises);
-
-            // Données réelles si disponibles, sinon données générées (anciennes parties)
-            let pointsData = null;
-            if (Array.isArray(match.reprises) && match.reprises[0]) {
-                const { key1, key2 } = getPlayerKeys(match);
-                if (key1 && key2) {
-                    pointsData = {
-                        playerOne: match.reprises.map(r => r[key1]),
-                        playerTwo: match.reprises.map(r => r[key2])
-                    };
-                }
-            }
-            if (!pointsData) {
-                pointsData = generateProgressiveScores(match.s1, match.s2, reprisesCount);
-            }
-            const name1 = match.p1 || player1Name;
-            const name2 = match.p2 || player2Name;
-            const avgA = fmtAvg(match.s1, reprisesCount);
-            const avgB = fmtAvg(match.s2, reprisesCount);
-            
-            // Créer le tableau HTML
-            let html = `
-                <div style="margin-bottom: 20px;">
-                    <h3 style="color: var(--primary); margin-bottom: 15px;">Partie ${match.num} - ${match.date}</h3>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
-                        <div style="background: linear-gradient(135deg, var(--player1-blue) 0%, #5a7db8 100%); color: white; padding: 20px; border-radius: 10px; text-align: center;">
-                            <div style="font-size: 0.9em; margin-bottom: 10px;">${name1}</div>
-                            <div style="font-size: 2.5em; font-weight: 700;">${match.s1}</div>
-                            <div style="font-size: 0.85em; margin-top: 5px;">en ${reprisesCount} reprises — moy. ${avgA}</div>
-                        </div>
-                        <div style="background: linear-gradient(135deg, var(--player2-gold) 0%, #c9985f 100%); color: white; padding: 20px; border-radius: 10px; text-align: center;">
-                            <div style="font-size: 0.9em; margin-bottom: 10px;">${name2}</div>
-                            <div style="font-size: 2.5em; font-weight: 700;">${match.s2}</div>
-                            <div style="font-size: 0.85em; margin-top: 5px;">en ${reprisesCount} reprises — moy. ${avgB}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                    <thead>
-                        <tr style="background: linear-gradient(135deg, var(--player1-blue) 0%, var(--player2-gold) 100%); color: white;">
-                            <th style="padding: 12px; text-align: center; font-weight: 600;">Reprise</th>
-                            <th style="padding: 12px; text-align: center; font-weight: 600;">${name1}</th>
-                            <th style="padding: 12px; text-align: center; font-weight: 600;">${name2}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
-
-            // Ajouter les points pour chaque reprise
-            for (let i = 0; i < reprisesCount; i++) {
-                const playerOneScore = pointsData.playerOne[i];
-                const playerTwoScore = pointsData.playerTwo[i];
-                const isPlayerOneAhead = playerOneScore > playerTwoScore;
-                
-                html += `
-                    <tr style="border-top: 1px solid var(--border);">
-                        <td style="padding: 12px; text-align: center; font-weight: 600; color: var(--primary);">R${i + 1}</td>
-                        <td style="padding: 12px; text-align: center; background: ${isPlayerOneAhead ? 'rgba(107, 142, 201, 0.1)' : 'transparent'}; font-weight: 600; color: var(--player1-blue);">${playerOneScore}</td>
-                        <td style="padding: 12px; text-align: center; background: ${!isPlayerOneAhead && playerTwoScore > playerOneScore ? 'rgba(212, 165, 116, 0.1)' : 'transparent'}; font-weight: 600; color: var(--player2-gold);">${playerTwoScore}</td>
-                    </tr>
-                `;
-            }
-
-            html += `
-                    </tbody>
-                    <tfoot>
-                        <tr style="border-top: 2px solid var(--border); background: var(--light);">
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--primary);">Total</td>
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--player1-blue);">${match.s1}</td>
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--player2-gold);">${match.s2}</td>
-                        </tr>
-                        <tr style="background: var(--light);">
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--primary);">Moyenne</td>
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--player1-blue);">${avgA}</td>
-                            <td style="padding: 12px; text-align: center; font-weight: 700; color: var(--player2-gold);">${avgB}</td>
-                        </tr>
-                    </tfoot>
-                </table>
-            `;
-
-            document.getElementById('pointsDetailContainer').innerHTML = html;
         }
 
         // Initialiser la liste au chargement
@@ -2536,7 +2112,6 @@
                             matches.push(m);
                         }
                     });
-                    console.log('Données chargées du localStorage');
                 }
             } catch (e) {
                 console.error('Erreur lors du chargement localStorage:', e);
@@ -2567,7 +2142,6 @@
                 player1Name = players.player1;
                 player2Name = players.player2;
                 
-                console.log('Données chargées du JSON:', matches.length, 'parties');
                 return true;
             } catch (e) {
                 console.error('Erreur lors du chargement JSON:', e);
@@ -2589,81 +2163,11 @@
 
         let currentModalMatch = null;
 
-        // Afficher les points dans la modale
-        function showPointsInModal() {
-            console.log('Bouton Points cliqué');
-            
-            if (!currentModalMatch) {
-                console.error('Aucune partie en mémoire');
-                showMessage('Veuillez d\'abord sélectionner une partie', 'error');
-                return;
-            }
-            
-            const match = currentModalMatch;
-            console.log('Affichage des points pour la partie:', match.num);
-            
-            const pointsData = generateProgressiveScores(match.s1, match.s2, match.reprises);
-            
-            let html = `
-                <div style="margin-top: 30px; padding: 20px; background: var(--light); border-radius: 12px;">
-                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.1em;">
-                        <span aria-hidden="true">📋</span> Points par Reprise - Partie #${match.num}
-                    </h3>
-                    <div style="max-height: 400px; overflow-y: auto;">
-                        <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                            <thead>
-                                <tr style="background: linear-gradient(135deg, var(--player1-blue) 0%, var(--player2-gold) 100%); color: white; position: sticky; top: 0;">
-                                    <th style="padding: 12px; text-align: center; font-weight: 600;">Reprise</th>
-                                    <th style="padding: 12px; text-align: center; font-weight: 600;">${player1Name}</th>
-                                    <th style="padding: 12px; text-align: center; font-weight: 600;">${player2Name}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-            `;
-
-            // Ajouter les points pour chaque reprise
-            for (let i = 0; i < match.reprises; i++) {
-                const playerOneScore = pointsData.playerOne[i];
-                const playerTwoScore = pointsData.playerTwo[i];
-                const isPlayerOneAhead = playerOneScore > playerTwoScore;
-                
-                html += `
-                    <tr style="border-top: 1px solid var(--border);">
-                        <td style="padding: 12px; text-align: center; font-weight: 600; color: var(--primary);">R${i + 1}</td>
-                        <td style="padding: 12px; text-align: center; background: ${isPlayerOneAhead ? 'rgba(107, 142, 201, 0.1)' : 'transparent'}; font-weight: 600; color: var(--player1-blue);">${playerOneScore}</td>
-                        <td style="padding: 12px; text-align: center; background: ${!isPlayerOneAhead && playerTwoScore > playerOneScore ? 'rgba(212, 165, 116, 0.1)' : 'transparent'}; font-weight: 600; color: var(--player2-gold);">${playerTwoScore}</td>
-                    </tr>
-                `;
-            }
-
-            html += `
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-            
-            // Ajouter le contenu au container
-            const pointsContainer = document.getElementById('pointsInModalContainer');
-            if (pointsContainer) {
-                pointsContainer.innerHTML = html;
-                console.log('Tableau affiché');
-                // Scroller la modale vers le bas
-                setTimeout(() => {
-                    pointsContainer.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-            } else {
-                console.error('Container not found');
-            }
-        }
-
         // Fonction openMatchModal modifiée
         function openMatchModal(matchNum) {
             const match = matches.find(m => m.num === matchNum);
             if (!match) return;
             
-            console.log('Match trouvé:', match);
-            console.log('Billard de la partie:', match.billard);
             
             currentModalMatch = match;
 
@@ -3155,24 +2659,7 @@
             }
             updateStats();
             displayMatches();
-            populatePointsMatchSelect();
         }
-        function incrementScore(player, points) {
-            if (!currentMatch.objective) {
-                showMessage('Veuillez sélectionner un objectif', 'error');
-                return;
-            }
-
-            if (player === 1) {
-                currentMatch.s1 += points;
-            } else {
-                currentMatch.s2 += points;
-            }
-
-            updateScoreDisplay();
-            checkWinner();
-        }
-
         // Mettre à jour l'affichage des scores
         function updateScoreDisplay() {
             // Afficher le totalScore (cumul de toutes les reprises) + le score courant de cette reprise
@@ -3231,89 +2718,13 @@
             updateScoreDisplay();
             updateUndoButton();
             
-            const submitBtn = document.getElementById('submitBtn');
-            if (submitBtn) {
-                submitBtn.disabled = true;
-            }
             
             document.getElementById('pointsInput').value = '';
-            const btnPlayerOne = document.getElementById('btnPlayerOne');
-            const btnPlayerTwo = document.getElementById('btnPlayerTwo');
-            if (btnPlayerOne) {
-                btnPlayerOne.disabled = true;
-                btnPlayerOne.style.opacity = '0.5';
-            }
-            if (btnPlayerTwo) {
-                btnPlayerTwo.disabled = true;
-                btnPlayerTwo.style.opacity = '0.5';
-            }
-            
             // Réinitialiser et afficher le splash screen
             document.getElementById('splashObjective').value = '';
             document.getElementById('splashFirstPlayer').value = '';
-            // Ne pas afficher le splash automatiquement - l'utilisateur cliquera sur X pour le faire
-            // document.getElementById('splashScreen').style.display = 'flex';
+            // Le splash n'est pas affiché automatiquement : l'utilisateur clique sur X
             updateChangePlayersButtonVisibility();
-        }
-
-        // Enregistrer la partie
-        function saveMatch() {
-            const winner = currentMatch.totalScore1 > currentMatch.totalScore2 ? player1Name : player2Name;
-            
-            // Enregistrer l'heure de fin
-            const endTime = new Date();
-            let startTimeStr = '-';
-            let endTimeStr = endTime.toLocaleTimeString('fr-FR');
-            let duration = null;
-            
-            if (matchStartTime) {
-                startTimeStr = matchStartTime.toLocaleTimeString('fr-FR');
-                // Calculer la durée en minutes
-                duration = Math.round((endTime - matchStartTime) / 60000);
-            }
-            
-            // Extraire les séries depuis reprisesData
-            const series1 = currentMatch.reprisesData.map(r => r.s1);
-            const series2 = currentMatch.reprisesData.map(r => r.s2);
-            
-            // Calculer les top 3 séries depuis le jeu
-            const bestSeries = {
-                playerOne: getTop3Series(series1),
-                playerTwo: getTop3Series(series2)
-            };
-            
-            const newMatch = {
-                num: matches.length + 1,
-                objective: parseInt(currentMatch.objective),
-                p1: player1Name,
-                p2: player2Name,
-                billard: currentMatch.billard,
-                date: new Date().toLocaleDateString('fr-FR'),
-                startTime: startTimeStr,
-                endTime: endTimeStr,
-                duration: duration,
-                winner: winner,
-                firstPlayer: currentMatch.firstPlayer || null,
-                reprisesCount: currentMatch.reprisesData.length,
-                s1: currentMatch.totalScore1,
-                s2: currentMatch.totalScore2,
-                bestSeries: bestSeries,
-                reprises: currentMatch.reprisesData.map(r => ({ num: r.num, playerOne: r.s1, playerTwo: r.s2 }))
-            };
-
-            // Ajouter à la fin du tableau
-            matches.push(newMatch);
-            closeWinnerModal();
-            matchStartTime = null;
-            localStorage.removeItem('billard_matchStartTime');
-            resetMatch();
-            updateStats();
-            displayMatches();
-            saveToLocalStorage();
-            
-            // Afficher un message avec les détails
-            const durationMsg = duration ? `${Math.floor(duration / 60)}h ${duration % 60}min` : '-';
-            showMessage(`Partie #${newMatch.num} enregistrée ! ${newMatch.reprises} reprises, durée: ${durationMsg}`, 'success');
         }
 
         // Afficher un message
@@ -3468,26 +2879,9 @@
 
         // Calculer et afficher la moyenne des moyennes
         function updateAverageOfAverages() {
-            const total = matches.length;
-            
-            let playerOneTotalAvg = 0;
-            let playerTwoTotalAvg = 0;
-            
-            matches.forEach(match => {
-                // Déterminer le nombre de reprises
-                const reprisesCount = match.reprisesCount || (Array.isArray(match.reprises) ? match.reprises.length : match.reprises);
-                
-                if (reprisesCount > 0) {
-                    playerOneTotalAvg += match.s1 / reprisesCount;
-                    playerTwoTotalAvg += match.s2 / reprisesCount;
-                }
-            });
-            
-            const playerOneAvgAvg = total > 0 ? (playerOneTotalAvg / total).toFixed(2) : 0;
-            const playerTwoAvgAvg = total > 0 ? (playerTwoTotalAvg / total).toFixed(2) : 0;
-            
-            document.getElementById('playerOneAvgAvg').textContent = playerOneAvgAvg;
-            document.getElementById('playerTwoAvgAvg').textContent = playerTwoAvgAvg;
+            const aa = averageOfAverages(matches);
+            document.getElementById('playerOneAvgAvg').textContent = aa.a1;
+            document.getElementById('playerTwoAvgAvg').textContent = aa.a2;
             
             // Mettre à jour les meilleures séries
             updateTopSeries();
@@ -4320,55 +3714,6 @@
             });
         }
 
-        // Mettre à jour les top 5 meilleurs points en une reprise
-        function updateTopScores() {
-            // Créer un tableau de tous les scores avec les infos de la partie
-            const allScores = [];
-            
-            matches.forEach(match => {
-                allScores.push({
-                    score: match.s1,
-                    joueur: player1Name,
-                    matchNum: match.num,
-                    date: match.date
-                });
-                allScores.push({
-                    score: match.s2,
-                    joueur: player2Name,
-                    matchNum: match.num,
-                    date: match.date
-                });
-            });
-            
-            // Trier par score décroissant et prendre les 5 premiers
-            const topScores = allScores
-                .sort((a, b) => b.score - a.score)
-                .slice(0, 5);
-            
-            // Afficher dans le tableau
-            const tbody = document.getElementById('topSeriesTable');
-            tbody.innerHTML = topScores.map((score, index) => `
-                <tr>
-                    <td style="padding: 12px; border-top: 1px solid var(--border); text-align: center;">
-                        <span style="display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--secondary) 0%, #4a5a6a 100%); color: white; font-weight: 700; line-height: 28px;">
-                            ${index + 1}
-                        </span>
-                    </td>
-                    <td style="padding: 12px; border-top: 1px solid var(--border);">
-                        <strong style="color: var(--primary);">${score.joueur}</strong>
-                    </td>
-                    <td style="padding: 12px; border-top: 1px solid var(--border); text-align: center;">
-                        <span style="background: var(--accent); color: var(--primary); padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 1.1em;">
-                            ${score.score}
-                        </span>
-                    </td>
-                    <td style="padding: 12px; border-top: 1px solid var(--border); color: #666;">
-                        Partie N°${score.matchNum}
-                    </td>
-                </tr>
-            `).join('');
-        }
-
 
         // Afficher les parties
         // Télécharger les données en JSON
@@ -4651,18 +3996,6 @@
             // Initialiser l'app avec le système de configuration des joueurs
             initializeApp();
             
-            // Objective select - peut ne pas exister si on est sur l'onglet compteur sans partie en cours
-            const objectiveSelect = document.getElementById('objective');
-            if (objectiveSelect) {
-                objectiveSelect.addEventListener('change', function() {
-                    currentMatch.objective = this.value;
-                    currentMatch.s1 = 0;
-                    currentMatch.s2 = 0;
-                    updateScoreDisplay();
-                    document.getElementById('submitBtn').disabled = true;
-                });
-            }
-
             // Fermer la modale en cliquant en dehors
             const matchModal = document.getElementById('matchModal');
             if (matchModal) {
