@@ -225,7 +225,9 @@ function calcStats(matches, p1, p2) {
         if (m.winner === p1) p1Wins++;
         if (m.winner === p2) p2Wins++;
         p1Pts += m.s1; p2Pts += m.s2;
-        p1Scores.push(m.s1); p2Scores.push(m.s2);
+        // Scores ramenés à un objectif de 100 pts (comparables quel que soit l'objectif)
+        const objNorm = Number(m.objective) || 100;
+        p1Scores.push(m.s1 / objNorm * 100); p2Scores.push(m.s2 / objNorm * 100);
 
         const rc = m.reprisesCount || (Array.isArray(m.reprises) ? m.reprises.length : m.reprises || 1);
         if (rc > 0) {
@@ -622,9 +624,9 @@ function generateReport() {
     r += `${pad('',colW)}${pad(p1,20)}${pad(p2,20)}\n`;
     r += SEP2 + '\n';
     r += `${pad('Victoires',colW)}${pad(gs.p1Wins+'/'+gs.n+' ('+fmt(gs.p1Wins/gs.n*100)+'%)',20)}${pad(gs.p2Wins+'/'+gs.n+' ('+fmt(gs.p2Wins/gs.n*100)+'%)',20)}\n`;
-    r += `${pad('Score moyen par partie',colW)}${pad(fmt(gs.p1AvgScore),20)}${pad(fmt(gs.p2AvgScore),20)}\n`;
+    r += `${pad('Score moyen par partie (sur 100 pts)',colW)}${pad(fmt(gs.p1AvgScore),20)}${pad(fmt(gs.p2AvgScore),20)}\n`;
     r += `${pad('Points par reprise (moy. des moy.)',colW)}${pad(fmt(gs.p1PPR,2),20)}${pad(fmt(gs.p2PPR,2),20)}\n`;
-    r += `${pad('Écart-type des scores',colW)}${pad(fmt(gs.p1Stddev,2),20)}${pad(fmt(gs.p2Stddev,2),20)}\n`;
+    r += `${pad('Écart-type des scores (sur 100 pts)',colW)}${pad(fmt(gs.p1Stddev,2),20)}${pad(fmt(gs.p2Stddev,2),20)}\n`;
     r += `${pad('Reprises à 0 / total reprises',colW)}${pad(gs.p1ZeroReprises+'/'+gs.totalReprises+' ('+zeroRate(gs.p1ZeroReprises,gs.totalReprises)+')',20)}${pad(gs.p2ZeroReprises+'/'+gs.totalReprises+' ('+zeroRate(gs.p2ZeroReprises,gs.totalReprises)+')',20)}\n`;
     r += `${pad('Durée moyenne des parties',colW)}${pad(fmtDur(gs.avgDuration),20)}\n`;
     r += '\n';
@@ -655,9 +657,9 @@ function generateReport() {
         t += verdictLine(d) + '\n';
         t += `${pad('',colW)}${pad(p1,20)}${pad(p2,20)}\n`;
         t += `${pad('Victoires',colW)}${pad(s.p1Wins+'/'+s.n+' ('+fmt(s.p1Wins/s.n*100)+'%)',20)}${pad(s.p2Wins+'/'+s.n+' ('+fmt(s.p2Wins/s.n*100)+'%)',20)}\n`;
-        t += `${pad('Score moyen',colW)}${pad(fmt(s.p1AvgScore),20)}${pad(fmt(s.p2AvgScore),20)}\n`;
+        t += `${pad('Score moyen (sur 100 pts)',colW)}${pad(fmt(s.p1AvgScore),20)}${pad(fmt(s.p2AvgScore),20)}\n`;
         t += `${pad('Pts / reprise',colW)}${pad(fmt(s.p1PPR,2),20)}${pad(fmt(s.p2PPR,2),20)}\n`;
-        t += `${pad('Écart-type scores',colW)}${pad(fmt(s.p1Stddev,2),20)}${pad(fmt(s.p2Stddev,2),20)}\n`;
+        t += `${pad('Écart-type scores (sur 100 pts)',colW)}${pad(fmt(s.p1Stddev,2),20)}${pad(fmt(s.p2Stddev,2),20)}\n`;
         const zr = s.totalReprises;
         t += `${pad('Reprises à 0',colW)}${pad(s.p1ZeroReprises+' ('+zeroRate(s.p1ZeroReprises,zr)+')',20)}${pad(s.p2ZeroReprises+' ('+zeroRate(s.p2ZeroReprises,zr)+')',20)}\n`;
         t += `${pad('Marge moy. en victoire (base 100)',colW)}${pad(d.w1 ? fmt(d.margin1)+' pts' : '-',20)}${pad(d.w2 ? fmt(d.margin2)+' pts' : '-',20)}\n`;
@@ -756,7 +758,7 @@ function generateReport() {
     r += `  L'écart-type mesure la variabilité des scores: plus il est faible, plus le joueur est régulier.\n\n`;
     r += `${pad('',colW)}${pad(p1,20)}${pad(p2,20)}\n`;
     r += SEP2 + '\n';
-    r += `${pad('Écart-type scores (toutes parties)',colW)}${pad(fmt(gs.p1Stddev,2),20)}${pad(fmt(gs.p2Stddev,2),20)}\n`;
+    r += `${pad('Écart-type scores (toutes, sur 100)',colW)}${pad(fmt(gs.p1Stddev,2),20)}${pad(fmt(gs.p2Stddev,2),20)}\n`;
     if (petit.length && grand.length) {
         r += `${pad('Écart-type — Petit Billard',colW)}${pad(fmt(petitS.p1Stddev,2),20)}${pad(fmt(petitS.p2Stddev,2),20)}\n`;
         r += `${pad('Écart-type — Grand Billard',colW)}${pad(fmt(grandS.p1Stddev,2),20)}${pad(fmt(grandS.p2Stddev,2),20)}\n`;
