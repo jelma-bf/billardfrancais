@@ -493,11 +493,73 @@ function matchRef(m) {
 
 // ─── GÉNÉRATION DU RAPPORT ───────────────────────────────────────────────────
 
-// ── Ouverture : joueur enregistré dans la partie, sinon déduit de la règle ──
-// Règle : Jean Luc ouvre à chaque changement de billard, puis l'ouverture alterne entre les parties.
+// ── Avantage de l'ouverture : taux de victoire selon que le joueur ouvre ou non ──
+// Utilise toutes les parties dont le premier joueur est enregistré (le détail des reprises n'est pas nécessaire).
+function openingAdvantageSection(matches, p1, p2) {
+    const names = [p1, p2];
+    const newBucket = () => ({ total: 0, n: [0, 0], w: [0, 0], nOff: [0, 0], wOff: [0, 0] });
+    // o = joueur qui ouvre ; win = vainqueur (0 = p1, 1 = p2)
+    const add = (b, o, win) => {
+        b.total++;
+        b.n[o]++; if (win === o) b.w[o]++;
+        b.nOff[1 - o]++; if (win === 1 - o) b.wOff[1 - o]++;
+    };
+    const all = newBucket(), byType = {};
+    let used = 0;
+    matches.forEach(m => {
+        const o = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
+        const win = m.winner === p1 ? 0 : (m.winner === p2 ? 1 : -1);
+        if (o < 0 || win < 0) return;   // ouverture ou vainqueur inconnu : partie non comptée
+        used++;
+        add(all, o, win);
+        const t = m.billard || 'Inconnu';
+        if (!byType[t]) byType[t] = newBucket();
+        add(byType[t], o, win);
+    });
+    if (used === 0) return '';   // le message d'absence de données est donné par la section suivante
+
+    const cw = 50, W = 30;
+    const pct = (a, b) => b ? fmt(a / b * 100, 0) + '%' : '–';
+    const ratio = (a, b) => b ? `${a}/${b} (${pct(a, b)})` : '–';
+    const line = (label, x, y) => `${pad(label, cw)}${pad(x, W)}${pad(y, W)}\n`;
+
+    const block = (title, b) => {
+        const both = f => [f(0), f(1)];
+        let r = `${title}\n${SEP2}\n`;
+        r += line('', names[0], names[1]);
+        r += line('Parties où il ouvre', ...both(i => String(b.n[i])));
+        r += line('Victoires quand il ouvre', ...both(i => ratio(b.w[i], b.n[i])));
+        r += line('Victoires quand il n’ouvre pas', ...both(i => ratio(b.wOff[i], b.nOff[i])));
+        r += '\n';
+        const opW = b.w[0] + b.w[1], p = opW / b.total;
+        r += `  Le joueur qui ouvre gagne ${opW} parties sur ${b.total} (${pct(opW, b.total)}), marge d’erreur à 95 % d’environ ± ${fmt(196 * Math.sqrt(p * (1 - p) / b.total), 0)} points.\n`;
+        // Écart d'ouverture : identique pour les deux joueurs (taux quand on ouvre moins taux quand l'adversaire ouvre)
+        if (b.n[0] && b.nOff[0]) {
+            const g = b.w[0] / b.n[0] * 100 - b.wOff[0] / b.nOff[0] * 100;
+            r += `  Écart d’ouverture : ${g > 0 ? '+' : ''}${fmt(g, 0)} points de taux de victoire quand on ouvre (même valeur pour les deux joueurs).\n`;
+        }
+        r += '\n';
+        if (Math.min(...b.n, ...b.nOff) < 30) r += `  ⚠ Moins de 30 parties dans au moins une case : à prendre avec prudence.\n\n`;
+        return r;
+    };
+
+    let r = '';
+    r += 'OUVERTURE — AVANTAGE DU PREMIER JOUEUR\n';
+    r += SEP + '\n\n';
+    r += `  Taux de victoire de chaque joueur selon qu'il ouvre la partie ou que son adversaire ouvre.\n`;
+    r += `  ${used} parties analysées sur ${matches.length}.\n`;
+    if (used < matches.length) r += `  Les parties sans premier joueur enregistré ne sont pas comptées.\n`;
+    r += '\n';
+    const types = Object.keys(byType).sort();
+    if (types.length > 1) r += block(`TOUS BILLARDS — ${used} parties`, all);
+    types.forEach(t => { r += block(`${t.toUpperCase()} — ${byType[t].total} parties`, byType[t]); });
+    return r;
+}
+
+// ── Ouverture : utilise uniquement le premier joueur enregistré dans chaque partie ──
 function openingSection(matches, p1, p2) {
     const names = [p1, p2];
-    const mk = () => ({ n: 0, ok: 0, sum: 0, max: 0, dist: [0, 0, 0, 0], wins: 0 });
+    const mk = () => ({ n: 0, ok: 0, sum: 0, max: 0, dist: [0, 0, 0, 0] });
     const newBucket = () => ({ st: [mk(), mk()], maxList: [[], []] });
     // o = joueur qui ouvre ; p = points de sa série d'entame (1re reprise)
     const addTo = (b, o, p, m) => {
@@ -506,7 +568,6 @@ function openingSection(matches, p1, p2) {
         if (p > 0) a.ok++;
         if (p > a.max) a.max = p;
         a.dist[Math.min(p, 3)]++;
-        if (m.winner === names[o]) a.wins++;
         if (p > 0) {
             if (p > prevMax) b.maxList[o] = [m];
             else if (p === prevMax) b.maxList[o].push(m);   // égalité : la plus récente reste en tête
@@ -515,31 +576,14 @@ function openingSection(matches, p1, p2) {
     const all = newBucket(), byType = {};
     let used = 0;
 
-    // Qui ouvre chaque partie ? Parcours chronologique (la liste reçue est du plus récent au plus ancien)
-    const jl = toKey(p1) === 'jeanLuc' ? 0 : (toKey(p2) === 'jeanLuc' ? 1 : -1);
-    const openerOf = new Map();
-    let recorded = 0, inferred = 0, checked = 0, agree = 0, last = -1, prevB = null;
-    matches.slice().sort((a, b) => a.num - b.num).forEach(m => {
-        const rec = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
-        const pred = jl < 0 ? -1 : ((last < 0 || m.billard !== prevB) ? jl : 1 - last);
-        let o = rec;
-        if (rec >= 0 && pred >= 0) { checked++; if (pred === rec) agree++; }
-        if (rec < 0 && pred >= 0) o = pred;
-        if (o >= 0) openerOf.set(m, { o, known: rec >= 0 });
-        last = o; prevB = m.billard;
-    });
-    let noDetail = 0;
-
     matches.forEach(m => {
-        if (!Array.isArray(m.reprises) || !m.reprises.length) { noDetail++; return; }
+        if (!Array.isArray(m.reprises) || !m.reprises.length) return;
         const r = m.reprises[0];
         const [k1, k2] = pKeys(r, p1, p2);
-        if (!k1 || !k2) { noDetail++; return; }
+        if (!k1 || !k2) return;
         const pts = [Number(r[k1]) || 0, Number(r[k2]) || 0];
-        const op = openerOf.get(m);
-        if (!op) return;   // ni enregistré ni déductible (Jean Luc ne joue pas dans ce fichier)
-        const o = op.o;
-        if (op.known) recorded++; else inferred++;
+        const o = m.firstPlayer === p1 ? 0 : (m.firstPlayer === p2 ? 1 : -1);
+        if (o < 0) return;   // premier joueur non enregistré : partie non comptée
         used++;
         addTo(all, o, pts[o], m);
         const t = m.billard || 'Inconnu';
@@ -559,7 +603,6 @@ function openingSection(matches, p1, p2) {
         r += line('', names[0], names[1]);
         r += line('Parties où il ouvre', ...both(a => String(a.n)));
         r += line('Point de départ réussi', ...both(a => ratio(a.ok, a.n)));
-        r += line('Victoires quand il ouvre', ...both(a => ratio(a.wins, a.n)));
         r += '\n';
         r += line('Moyenne de la série d’entame (toutes parties)', ...both(a => a.n ? fmt(a.sum / a.n, 2) : '–'));
         r += line('Moyenne de la série d’entame (si point réussi)', ...both(a => a.ok ? fmt(a.sum / a.ok, 2) : '–'));
@@ -583,12 +626,10 @@ function openingSection(matches, p1, p2) {
     r += `  Le joueur qui ouvre entame la partie : sa 1re reprise est la « série d’entame » (ou série de départ).\n`;
     r += `  Point de départ réussi = au moins 1 point dans la série d’entame.\n`;
     r += `  ${used} parties analysées sur ${matches.length}.\n`;
-    if (inferred) r += `  Premier joueur : ${recorded} enregistré(s), ${inferred} déduit(s) de la règle (Jean Luc ouvre à chaque changement de billard, puis alternance).\n`;
-    if (checked) r += `  Contrôle de la règle : ${agree}/${checked} partie(s) à ouverture enregistrée concordent.\n`;
-    if (noDetail) r += `  ${noDetail} partie(s) sans détail des reprises ne sont pas comptées.\n`;
+    if (used < matches.length) r += `  Les parties sans premier joueur enregistré ne sont pas comptées.\n`;
     r += '\n';
     if (used === 0) {
-        r += `  Aucune partie exploitable : ni premier joueur enregistré, ni règle applicable (Jean Luc doit être l'un des deux joueurs).\n\n`;
+        r += `  Aucune partie n'indique encore qui ouvre : importez un fichier dont les parties contiennent le premier joueur.\n\n`;
         return r;
     }
 
@@ -770,6 +811,7 @@ function generateReport() {
     r += '\n';
 
     // ── Ouverture ─────────────────────────────────────────────────────────────
+    r += openingAdvantageSection(matches, p1, p2);
     r += openingSection(matches, p1, p2);
 
     // ── Régularité & constance ───────────────────────────────────────────────
