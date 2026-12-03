@@ -2928,11 +2928,12 @@
                 }
             });
             
-            // Garder les 10 meilleures séries, puis les classer par date croissante
-            allSeries.sort((a, b) => b.points - a.points);
+            // Classement par points décroissants ; à égalité, la série la plus ancienne passe devant
+            // (et reste donc dans le top 10 si l'égalité se joue au 10e rang)
             const toTime = s => { const p = String(s || '').split('/'); return p.length === 3 ? new Date(+p[2], +p[1] - 1, +p[0]).getTime() : 0; };
-            const topSeries = allSeries.slice(0, 10)
-                .sort((a, b) => (toTime(a.date) - toTime(b.date)) || (a.matchNum - b.matchNum) || (b.points - a.points));
+            const topSeries = allSeries
+                .sort((a, b) => (b.points - a.points) || (toTime(a.date) - toTime(b.date)) || (a.matchNum - b.matchNum))
+                .slice(0, 10);
             
             // Afficher les top 10
             const container = document.getElementById('topSeriesContainer');
