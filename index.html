@@ -555,6 +555,7 @@
             font-weight: 600;
             color: var(--primary);
         }
+    
     </style>
     <style id="embellish">
         /* Habillage visuel uniquement : aucune règle ne touche au fonctionnement ni à la mise en page en paysage */
@@ -812,89 +813,96 @@
                 </div>
             </div>
             
-            <div style="background: linear-gradient(135deg, var(--player1-blue) 0%, var(--player2-gold) 100%); padding: 40px; border-radius: 15px; margin-bottom: 30px; border: none; text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);">
-                <div style="font-size: 4.5em; font-weight: 700; color: white; margin-bottom: 15px;" id="totalMatches">91</div>
-                <div style="font-size: 1.2em; color: rgba(255, 255, 255, 0.95); font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
+            <div style="background: linear-gradient(135deg, var(--player1-blue) 0%, var(--player2-gold) 100%); padding: 14px 20px; border-radius: 15px; margin-bottom: 20px; border: none; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);">
+                <div style="font-size: 2.8em; font-weight: 700; line-height: 1.1; color: white; margin-bottom: 2px;" id="totalMatches">91</div>
+                <div style="font-size: 0.95em; color: rgba(255, 255, 255, 0.95); font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
                     <span aria-hidden="true">🎮</span> Parties jouées
                 </div>
             </div>
 
-            <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 25px; cursor: pointer;" onclick="openWinsModal()" title="Voir le déroulement des victoires">
+            <div style="background: var(--light); padding: 16px 12px; border-radius: 10px; margin-bottom: 25px;">
                 <h3 style="margin-bottom: 15px; color: var(--primary); margin-top: 0;"><span aria-hidden="true">🏆</span> Victoires</h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid rgba(107, 142, 201, 0.3);">
-                        <div style="font-size: 0.9em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;" data-player="player1">Joueur 1</div>
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch;">
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(107, 142, 201, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player1">Joueur 1</div>
                         <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px;">
                             <div style="font-size: 2em; font-weight: 700; color: var(--player1-blue);" id="playerOneWins">45</div>
                             <span id="playerOneWinsTrend" style="font-size: 1.2em;"></span>
                         </div>
+                        <div style="font-size: 0.85em; color: #999; margin-top: 2px;">victoires</div>
+                        <div style="border-top: 1px solid #eee; margin: 12px auto 0; padding-top: 10px; max-width: 160px;">
+                            <div style="font-size: 1.3em; font-weight: 700; color: var(--player1-blue);">
+                                <span id="playerOneRatio">50%</span>
+                                <span id="playerOneTrend" style="font-size: 0.75em; margin-left: 2px;"></span>
+                            </div>
+                            <div style="font-size: 0.85em; color: #999; margin-top: 2px;">taux de victoire</div>
+                        </div>
                     </div>
-                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid rgba(212, 165, 116, 0.3);">
-                        <div style="font-size: 0.9em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;" data-player="player2">Joueur 2</div>
+                    <div style="display: flex; flex-direction: column;">
+                        <div id="leadFlag" style="display: none; flex: none; margin-top: 13px; line-height: 1.15; white-space: nowrap;">
+                            <span id="leadFlagNum" style="font-size: 0.85em; font-weight: 700;"></span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+                        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 8px 2px; cursor: pointer; background: white; color: var(--primary); border: 1px solid #ddd; border-radius: 8px; font-size: 0.7em; font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: 0; font-family: inherit;" onclick="openWinsModal()" title="Déroulement des victoires" aria-label="Déroulement des victoires"><span aria-hidden="true" style="font-size: 1.8em; line-height: 1;">📈</span>Victoires</button>
+                        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 8px 2px; cursor: pointer; background: white; color: var(--primary); border: 1px solid #ddd; border-radius: 8px; font-size: 0.7em; font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: 0; font-family: inherit;" onclick="openWinRateModal()" title="Évolution des taux de victoire" aria-label="Évolution des taux de victoire"><span aria-hidden="true" style="font-size: 1.8em; line-height: 1;">%</span>Taux</button>
+                        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 8px 2px; cursor: pointer; background: white; color: var(--primary); border: 1px solid #ddd; border-radius: 8px; font-size: 0.7em; font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: 0; font-family: inherit;" onclick="openScoreDifferenceModal()" title="Évolution du différentiel de points" aria-label="Évolution du différentiel de points"><span aria-hidden="true" style="font-size: 1.8em; line-height: 1;">📊</span>Avance</button>
+                        </div>
+                    </div>
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(212, 165, 116, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player2">Joueur 2</div>
                         <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px;">
                             <div style="font-size: 2em; font-weight: 700; color: var(--player2-gold);" id="playerTwoWins">45</div>
                             <span id="playerTwoWinsTrend" style="font-size: 1.2em;"></span>
                         </div>
+                        <div style="font-size: 0.85em; color: #999; margin-top: 2px;">victoires</div>
+                        <div style="border-top: 1px solid #eee; margin: 12px auto 0; padding-top: 10px; max-width: 160px;">
+                            <div style="font-size: 1.3em; font-weight: 700; color: var(--player2-gold);">
+                                <span id="playerTwoRatio">50%</span>
+                                <span id="playerTwoTrend" style="font-size: 0.75em; margin-left: 2px;"></span>
+                            </div>
+                            <div style="font-size: 0.85em; color: #999; margin-top: 2px;">taux de victoire</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 25px; cursor: pointer;" onclick="openAverageModal()">
-                <h3 style="margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px;">
-                    <span aria-hidden="true">📈</span> Moyennes & Reprises Vides (évolution)
-                </h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid rgba(107, 142, 201, 0.3);">
-                        <div style="font-size: 0.9em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;" data-player="player1">Joueur 1</div>
+            <div style="background: var(--light); padding: 16px 12px; border-radius: 10px; margin-bottom: 25px;">
+                <h3 style="margin-bottom: 15px; color: var(--primary); margin-top: 0;"><span aria-hidden="true">📈</span> Moyennes</h3>
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch;">
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(107, 142, 201, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player1">Joueur 1</div>
                         <div style="font-size: 2em; font-weight: 700; color: var(--player1-blue);" id="playerOneAvgAvg">0.00</div>
                         <div style="font-size: 0.85em; color: #999; margin-top: 5px;">pts/reprise en moyenne</div>
                     </div>
-                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid rgba(212, 165, 116, 0.3);">
-                        <div style="font-size: 0.9em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;" data-player="player2">Joueur 2</div>
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 8px 2px; cursor: pointer; background: white; color: var(--primary); border: 1px solid #ddd; border-radius: 8px; font-size: 0.7em; font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: 0; font-family: inherit;" onclick="openAverageModal('moyennes')" title="Évolution des moyennes (points par reprise)" aria-label="Évolution des moyennes (points par reprise)"><span aria-hidden="true" style="font-size: 1.8em; line-height: 1;">📈</span>Évolution</button>
+                    </div>
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(212, 165, 116, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player2">Joueur 2</div>
                         <div style="font-size: 2em; font-weight: 700; color: var(--player2-gold);" id="playerTwoAvgAvg">0.00</div>
                         <div style="font-size: 0.85em; color: #999; margin-top: 5px;">pts/reprise en moyenne</div>
                     </div>
                 </div>
-                <div style="text-align: center; margin-top: 12px; font-size: 0.9em; color: #999;">
-                    👆 Cliquez pour voir l'évolution
-                </div>
-            </div>
-            <div style="background: var(--light); padding: 20px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)';" onclick="openWinRateModal()">
-                <h3 style="margin-bottom: 15px; color: var(--primary); display: flex; align-items: center; gap: 10px;">
-                    <span aria-hidden="true">%</span> Taux de victoire
-                </h3>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5em; font-weight: 700; color: var(--player1-blue); margin-bottom: 8px;">
-                            <span id="playerOneRatio">50%</span>
-                            <span id="playerOneTrend" style="font-size: 0.8em; margin-left: 5px;"></span>
-                        </div>
-                        <div style="font-size: 0.9em; color: #666;" data-player="player1">Joueur 1</div>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="font-size: 1.5em; font-weight: 700; color: var(--player2-gold); margin-bottom: 8px;">
-                            <span id="playerTwoRatio">50%</span>
-                            <span id="playerTwoTrend" style="font-size: 0.8em; margin-left: 5px;"></span>
-                        </div>
-                        <div style="font-size: 0.9em; color: #666;" data-player="player2">Joueur 2</div>
-                    </div>
-                </div>
-                <div style="text-align: center; margin-top: 12px; font-size: 0.9em; color: #999;">
-                    👆 Cliquez pour voir l'évolution
-                </div>
             </div>
 
-            <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-top: 25px; cursor: pointer;" onclick="openScoreDifferenceModal()">
-                <h3 style="margin-bottom: 15px; color: var(--primary); display: flex; align-items: center; gap: 10px;">
-                    <span aria-hidden="true">📊</span> Différentiel (évolution)
-                </h3>
-                <div style="text-align: center; background: white; padding: 20px; border-radius: 8px; border: 2px solid rgba(212, 165, 116, 0.3); margin-bottom: 15px;">
-                    <div style="font-size: 0.9em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;" id="differentialLabel">Différentiel Joueur 2 - Joueur 1</div>
-                    <div style="font-size: 3em; font-weight: 700; color: var(--player2-gold);" id="scoreDifference">+0</div>
-                    <div style="font-size: 0.85em; color: #999; margin-top: 5px;" id="differentialNote">points d'avance (Joueur 2 positif)</div>
-                </div>
-                <div style="text-align: center; margin-top: 12px; font-size: 0.9em; color: #999;">
-                    👆 Cliquez pour voir la courbe d'évolution
+            <div style="background: var(--light); padding: 16px 12px; border-radius: 10px; margin-bottom: 25px;">
+                <h3 style="margin-bottom: 15px; color: var(--primary); margin-top: 0;"><span aria-hidden="true">⭕</span> Reprises vides</h3>
+                <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch;">
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(107, 142, 201, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player1">Joueur 1</div>
+                        <div style="font-size: 2em; font-weight: 700; color: var(--player1-blue);" id="playerOneEmptyPct">0%</div>
+                        <div style="font-size: 0.85em; color: #999; margin-top: 5px;">des reprises sont vides</div>
+                        <div style="font-size: 0.8em; color: #aaa; margin-top: 4px;" id="playerOneEmptyCount"></div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; justify-content: center;">
+                        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 62px; padding: 8px 2px; cursor: pointer; background: white; color: var(--primary); border: 1px solid #ddd; border-radius: 8px; font-size: 0.7em; font-weight: 600; line-height: 1.1; text-transform: none; letter-spacing: 0; font-family: inherit;" onclick="openAverageModal('vides')" title="Évolution du pourcentage de reprises vides" aria-label="Évolution du pourcentage de reprises vides"><span aria-hidden="true" style="font-size: 1.8em; line-height: 1;">📉</span>Évolution</button>
+                    </div>
+                    <div style="background: white; padding: 10px 5px; border-radius: 8px; text-align: center; overflow-wrap: anywhere; border: 2px solid rgba(212, 165, 116, 0.3);">
+                        <div style="font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;" data-player="player2">Joueur 2</div>
+                        <div style="font-size: 2em; font-weight: 700; color: var(--player2-gold);" id="playerTwoEmptyPct">0%</div>
+                        <div style="font-size: 0.85em; color: #999; margin-top: 5px;">des reprises sont vides</div>
+                        <div style="font-size: 0.8em; color: #aaa; margin-top: 4px;" id="playerTwoEmptyCount"></div>
+                    </div>
                 </div>
             </div>
 
@@ -975,12 +983,12 @@
     <div id="averageModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Moyennes & Reprises Vides</h2>
+                <h2 id="averageModalTitle">Moyennes</h2>
                 <button class="modal-close" onclick="closeAverageModal()">
                     <span aria-hidden="true">✕</span>
                 </button>
             </div>
-            <div style="margin-top: 20px;">
+            <div id="avgSectionMatch" style="margin-top: 20px;">
                 <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1em;">
                     <span aria-hidden="true">📊</span> Moyenne de chaque partie (points par reprise)
                 </h3>
@@ -988,7 +996,7 @@
                     <canvas id="averagePerMatchChart"></canvas>
                 </div>
             </div>
-            <div style="margin-top: 30px;">
+            <div id="avgSectionCum" style="margin-top: 30px;">
                 <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1em;">
                     <span aria-hidden="true">📈</span> Moyennes cumulées (points par reprise)
                 </h3>
@@ -996,7 +1004,7 @@
                     <canvas id="averageChart"></canvas>
                 </div>
             </div>
-            <div style="margin-top: 30px;">
+            <div id="avgSectionEmpty" style="margin-top: 20px;">
                 <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1em;">
                     <span aria-hidden="true">📈</span> Pourcentage de reprises vides
                 </h3>
@@ -2846,35 +2854,24 @@
                 playerTwoTotal += m.s2;
             });
             
-            // Différentiel Joueur 2 - Joueur 1 (positif = joueur 2 en avance)
+            // Différentiel de points : indicateur en haut de la colonne centrale, côté du joueur en avance
             const difference = playerTwoTotal - playerOneTotal;
-            const diffEl = document.getElementById('scoreDifference');
-            
-            // Mettre à jour le label du différentiel
-            const diffLabel = document.getElementById('differentialLabel');
-            const diffNote = document.getElementById('differentialNote');
-            if (diffLabel) {
-                diffLabel.textContent = `Différentiel ${player2Name} - ${player1Name}`;
-            }
-            if (diffNote) {
-                diffNote.textContent = `points d'avance (${player2Name} positif)`;
-            }
-            
-            if (diffEl) {
-                if (difference > 0) {
-                    diffEl.textContent = '+' + difference;
-                    diffEl.style.color = 'var(--player2-gold)';
-                } else if (difference < 0) {
-                    diffEl.textContent = difference;
-                    diffEl.style.color = 'var(--player1-blue)';
-                } else {
-                    diffEl.textContent = '0';
-                    diffEl.style.color = '#999';
-                }
+            const flag = document.getElementById('leadFlag');
+            if (flag) {
+                const lead = Math.abs(difference);
+                const p2Leads = difference > 0;
+                const num = document.getElementById('leadFlagNum');
+                flag.style.display = lead > 0 ? 'flex' : 'none';
+                flag.style.alignSelf = p2Leads ? 'flex-end' : 'flex-start';
+                flag.style.textAlign = p2Leads ? 'right' : 'left';
+                flag.style.color = p2Leads ? 'var(--player2-gold)' : 'var(--player1-blue)';
+                num.textContent = lead > 0 ? (p2Leads ? '+' + lead + ' ▸' : '◂ +' + lead) : '';
+                flag.setAttribute('title', lead > 0 ? `${lead} points d'avance` : '');
             }
 
             // Calculer les moyennes des moyennes
             updateAverageOfAverages();
+            updateEmptyReprises();
         }
 
         // Calculer et afficher la moyenne des moyennes
@@ -2981,10 +2978,19 @@
         }
 
         // Ouvrir la modale d'évolution des moyennes
-        function openAverageModal() {
-            generateAveragePerMatchChart();
-            generateAverageChart();
-            generateEmptyRepriseChart();
+        // mode : 'moyennes' (2 graphiques de moyennes) ou 'vides' (reprises vides)
+        function openAverageModal(mode) {
+            const vides = mode === 'vides';
+            document.getElementById('averageModalTitle').textContent = vides ? 'Reprises vides' : 'Moyennes';
+            document.getElementById('avgSectionMatch').style.display = vides ? 'none' : 'block';
+            document.getElementById('avgSectionCum').style.display = vides ? 'none' : 'block';
+            document.getElementById('avgSectionEmpty').style.display = vides ? 'block' : 'none';
+            if (vides) {
+                generateEmptyRepriseChart();
+            } else {
+                generateAveragePerMatchChart();
+                generateAverageChart();
+            }
             document.getElementById('averageModal').classList.add('show');
         }
 
@@ -3474,6 +3480,45 @@
             });
         }
 
+        // Reprises vides (0 point) de chaque joueur dans une partie, nombre de reprises,
+        // et indicateur de présence du détail des reprises (absent : les chiffres seraient faussés)
+        function countEmptyReprises(match) {
+            const count = match.reprisesCount || (Array.isArray(match.reprises) ? match.reprises.length : match.reprises) || 0;
+            let e1 = 0, e2 = 0, hasDetail = false;
+            // Nouveau format : reprises est un array d'objets
+            if (Array.isArray(match.reprises) && match.reprises[0]) {
+                const { key1, key2 } = getPlayerKeys(match);
+                if (key1 && key2) {
+                    e1 = match.reprises.filter(r => r[key1] === 0).length;
+                    e2 = match.reprises.filter(r => r[key2] === 0).length;
+                    hasDetail = true;
+                }
+            }
+            // Ancien format : pointsByReprise
+            else if (match.pointsByReprise && Object.keys(match.pointsByReprise).length >= 2) {
+                e1 = Object.values(match.pointsByReprise)[0].filter(p => p === 0).length;
+                e2 = Object.values(match.pointsByReprise)[1].filter(p => p === 0).length;
+                hasDetail = true;
+            }
+            return { e1, e2, count, hasDetail };
+        }
+
+        // Pourcentage global de reprises vides de chaque joueur (toutes parties avec détail des reprises)
+        function updateEmptyReprises() {
+            let t1 = 0, t2 = 0, total = 0;
+            matches.forEach(m => {
+                const c = countEmptyReprises(m);
+                if (!c.hasDetail || !(c.count > 0)) return;
+                t1 += c.e1; t2 += c.e2; total += c.count;
+            });
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            const pct = t => (total > 0 ? Math.round((t / total) * 100) + '%' : '–');
+            set('playerOneEmptyPct', pct(t1));
+            set('playerTwoEmptyPct', pct(t2));
+            set('playerOneEmptyCount', total > 0 ? `${t1} sur ${total} reprises` : '');
+            set('playerTwoEmptyCount', total > 0 ? `${t2} sur ${total} reprises` : '');
+        }
+
         // Générer le graphique d'évolution des reprises vides
         function generateEmptyRepriseChart() {
             if (window.emptyRepriseChartInstance) {
@@ -3490,27 +3535,9 @@
             sortedMatches.forEach((match) => {
                 labels.push(`P${match.num}`);
                 
-                // Déterminer le nombre de reprises
-                const reprisesCount = match.reprisesCount || (Array.isArray(match.reprises) ? match.reprises.length : match.reprises);
-                
-                let emptyL = 0, emptyJ = 0;
-                
-                // Nouveau format : reprises est un array d'objets
-                if (Array.isArray(match.reprises) && match.reprises[0]) {
-                    const { key1, key2 } = getPlayerKeys(match);
-                    if (key1 && key2) {
-                        emptyL = match.reprises.filter(r => r[key1] === 0).length;
-                        emptyJ = match.reprises.filter(r => r[key2] === 0).length;
-                    }
-                }
-                // Ancien format : pointsByReprise
-                else if (match.pointsByReprise && Object.keys(match.pointsByReprise).length >= 2) {
-                    emptyL = Object.values(match.pointsByReprise)[0].filter(p => p === 0).length;
-                    emptyJ = Object.values(match.pointsByReprise)[1].filter(p => p === 0).length;
-                }
-                
-                const percentL = reprisesCount > 0 ? Math.round((emptyL / reprisesCount) * 100) : 0;
-                const percentJ = reprisesCount > 0 ? Math.round((emptyJ / reprisesCount) * 100) : 0;
+                const { e1, e2, count } = countEmptyReprises(match);
+                const percentL = count > 0 ? Math.round((e1 / count) * 100) : 0;
+                const percentJ = count > 0 ? Math.round((e2 / count) * 100) : 0;
                 
                 playerOneData.push(percentL);
                 playerTwoData.push(percentJ);
@@ -3617,7 +3644,7 @@
                 window.scoreDifferenceChartInstance.destroy();
             }
 
-            // Calculer l'évolution du différentiel (Joueur 2 - Joueur 1)
+            // Évolution du différentiel cumulé (Joueur 2 - Joueur 1 : positif = joueur 2 en avance)
             const labels = [];
             const differenceData = [];
             
@@ -3637,6 +3664,24 @@
                 differenceData.push(playerTwoCumulative - playerOneCumulative);
             });
             
+            const BLUE = '#6b8ec9', GOLD = '#d4a574';
+            const sideColor = v => (v >= 0 ? GOLD : BLUE);   // positif = joueur 2 en avance, négatif = joueur 1
+            const isZero = c => !!c.tick && c.tick.value === 0;
+
+            // Étiquettes de chaque côté de la ligne zéro (seulement si ce côté est atteint)
+            const sideLabels = {
+                id: 'sideLabels',
+                afterDraw(chart) {
+                    const c = chart.ctx, a = chart.chartArea, y = chart.scales.y;
+                    c.save();
+                    c.font = "600 11px 'Inter', sans-serif";
+                    c.textAlign = 'left';
+                    if (y.max > 0) { c.fillStyle = GOLD; c.textBaseline = 'top'; c.fillText(`▲ ${player2Name} en avance`, a.left + 8, a.top + 6); }
+                    if (y.min < 0) { c.fillStyle = BLUE; c.textBaseline = 'bottom'; c.fillText(`▼ ${player1Name} en avance`, a.left + 8, a.bottom - 6); }
+                    c.restore();
+                }
+            };
+
             const ctx = document.getElementById('scoreDifferenceChart').getContext('2d');
             window.scoreDifferenceChartInstance = new Chart(ctx, {
                 type: 'line',
@@ -3644,14 +3689,14 @@
                     labels: labels,
                     datasets: [
                         {
-                            label: `Différentiel (${player2Name} - ${player1Name})`,
+                            label: 'Différentiel',
                             data: differenceData,
-                            borderColor: '#d4a574',
-                            backgroundColor: 'rgba(212, 165, 116, 0.1)',
+                            borderColor: GOLD,
+                            segment: { borderColor: c => sideColor((c.p0.parsed.y + c.p1.parsed.y) / 2) },
                             borderWidth: 3,
-                            fill: true,
-                            tension: 0.4,
-                            pointBackgroundColor: '#d4a574',
+                            fill: { target: 'origin', above: 'rgba(212, 165, 116, 0.18)', below: 'rgba(107, 142, 201, 0.18)' },
+                            cubicInterpolationMode: 'monotone',
+                            pointBackgroundColor: c => sideColor(c.raw),
                             pointBorderColor: '#fff',
                             pointBorderWidth: 2,
                             pointRadius: 3,
@@ -3663,54 +3708,43 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                font: {
-                                    size: 12,
-                                    weight: 600,
-                                    family: "'Inter', sans-serif"
-                                },
-                                padding: 20,
-                                usePointStyle: true,
-                                pointStyle: 'circle'
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: c => {
+                                    const v = c.parsed.y;
+                                    return v > 0 ? `${player2Name} en avance de ${v}` : (v < 0 ? `${player1Name} en avance de ${-v}` : 'Égalité');
+                                }
                             }
                         }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
+                            title: { display: true, text: "Points d'avance", font: { size: 11, family: "'Inter', sans-serif" }, color: '#666' },
                             grid: {
                                 drawBorder: false,
-                                color: 'rgba(0, 0, 0, 0.05)',
-                                lineWidth: 1
+                                color: c => (isZero(c) ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.05)'),
+                                lineWidth: c => (isZero(c) ? 2 : 1)
                             },
                             ticks: {
-                                font: {
-                                    size: 11,
-                                    family: "'Inter', sans-serif"
-                                },
+                                callback: v => Math.abs(v),
+                                font: { size: 11, family: "'Inter', sans-serif" },
                                 color: '#666'
                             }
                         },
                         x: {
-                            grid: {
-                                display: false,
-                                drawBorder: false
-                            },
+                            grid: { display: false, drawBorder: false },
                             ticks: {
-                                font: {
-                                    size: 9,
-                                    family: "'Inter', sans-serif"
-                                },
+                                font: { size: 9, family: "'Inter', sans-serif" },
                                 color: '#666',
                                 maxRotation: 45,
                                 minRotation: 0
                             }
                         }
                     }
-                }
+                },
+                plugins: [sideLabels]
             });
         }
 
