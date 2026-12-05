@@ -51,6 +51,14 @@
         }
         button:hover { background: #2e7ecf; }
         input[type="file"] { display: none; }
+        .range-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px 0; }
+        .range-bar .lbl { color: #b0b0b0; font-size: 0.9em; margin-right: 2px; }
+        .range-bar button { padding: 10px 14px; background: transparent; color: #4a9eff; border: 1px solid #4a9eff; }
+        .range-bar button:hover { background: #2a3b50; }
+        .range-bar button.active { background: #4a9eff; color: #1e1e1e; }
+        .range-bar input[type="number"] { width: 90px; padding: 10px; background: #252526; color: #e0e0e0; border: 1px solid #555; border-radius: 4px; font-size: 1em; text-align: center; }
+        .range-bar input[type="number"]:focus { outline: none; border-color: #4a9eff; }
+        .range-bar input[type="number"].active { border-color: #4a9eff; }
         .report .rt0 { font-size: 1.35em; font-weight: 700; color: #ffffff; margin: 6px 0 4px 0; letter-spacing: 0.5px; }
         .report .bn { color: #b0b0b0; padding-left: 0; }
         .report .rt1 { font-size: 1.25em; font-weight: 700; color: #7cc4ff; letter-spacing: 0.5px; margin: 30px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid #4a9eff; }
@@ -93,6 +101,12 @@
             <button type="button" onclick="copyReport()">📋 Copier</button>
         </div>
     </header>
+    <div class="range-bar" id="rangeBar">
+        <span class="lbl">Parties analysées :</span>
+        <button type="button" id="btnAll" class="active" onclick="setRangeMode('all')">Toutes les parties</button>
+        <button type="button" id="btnFrom" onclick="setRangeMode('from')">À partir de la partie n°</button>
+        <input type="number" id="fromNum" min="1" step="1" inputmode="numeric" placeholder="n°" aria-label="Numéro de la première partie à analyser" oninput="onFromInput()" onkeydown="if(event.key==='Enter'){setRangeMode('from');this.blur();}">
+    </div>
     <div id="status" role="status"></div>
     <input type="file" id="jsonFile" accept=".json,application/json,text/plain" onchange="loadJSON(event)">
     <div id="content">
@@ -106,6 +120,47 @@
 <script>
 let currentReport = '';
 let data = null;
+let rangeMode = 'all';   // 'all' | 'from'
+
+function getFromNum() {
+    const v = parseInt(document.getElementById('fromNum').value, 10);
+    return Number.isFinite(v) && v >= 1 ? v : null;
+}
+
+function refreshRangeUI() {
+    document.getElementById('btnAll').classList.toggle('active', rangeMode === 'all');
+    document.getElementById('btnFrom').classList.toggle('active', rangeMode === 'from');
+    document.getElementById('fromNum').classList.toggle('active', rangeMode === 'from');
+}
+
+function setRangeMode(mode) {
+    rangeMode = mode;
+    refreshRangeUI();
+    if (mode === 'from') {
+        const inp = document.getElementById('fromNum');
+        if (getFromNum() === null) {
+            setStatus('Saisissez le numéro de la première partie à analyser.', true);
+            inp.focus();
+            return;
+        }
+        setStatus('');
+    } else {
+        setStatus('');
+    }
+    if (data) generateReport();
+}
+
+function onFromInput() {
+    // Taper un numéro bascule automatiquement sur « à partir de la partie n° »
+    if (document.getElementById('fromNum').value === '') {
+        if (rangeMode === 'from') { rangeMode = 'all'; refreshRangeUI(); if (data) generateReport(); }
+        return;
+    }
+    rangeMode = 'from';
+    refreshRangeUI();
+    setStatus('');
+    if (data) generateReport();
+}
 
 function setStatus(msg, isErr) {
     const el = document.getElementById('status');
@@ -643,7 +698,16 @@ function openingSection(matches, p1, p2) {
 
 function generateReport() {
     // Ordre normalisé : du plus récent au plus ancien (le tracker enregistre les parties dans l'ordre inverse)
-    const matches = [...data.matches].sort((x, y) => y.num - x.num);
+    const allMatches = [...data.matches].sort((x, y) => y.num - x.num);
+    const fromNum = rangeMode === 'from' ? getFromNum() : null;
+    const maxNum = allMatches.length ? allMatches[0].num : 0;
+    if (fromNum !== null && fromNum > maxNum) {
+        showError('Aucune partie à partir du n°' + fromNum + ' : la dernière partie est la n°' + maxNum + '.');
+        currentReport = '';
+        return;
+    }
+    // Filtre de période : parties n° ≥ fromNum jusqu'à la dernière
+    const matches = fromNum !== null ? allMatches.filter(m => m.num >= fromNum) : allMatches;
     const players = data.players;
     const p1 = players.player1;
     const p2 = players.player2;
@@ -674,6 +738,9 @@ function generateReport() {
     if (dates.length) {
         const dMin = new Date(Math.min(...dates)), dMax = new Date(Math.max(...dates));
         r += `${dMin.toLocaleDateString('fr-FR')} au ${dMax.toLocaleDateString('fr-FR')}\n`;
+    }
+    if (fromNum !== null) {
+        r += `Parties n°${matches[matches.length - 1].num} à n°${matches[0].num} (${matches.length} sur ${allMatches.length})\n`;
     }
     r += SEP + '\n\n';
 
